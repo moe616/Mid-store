@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mido Store</title>
+
+  <style>
+    :root {
+      --flame: #ff6a00;
+      --dark: #0a0a0a;
+      --glass: rgba(255, 106, 0, 0.15);
+      --border: rgba(255, 106, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #1a1a1a, #000);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 25px;
+      text-align: center;
+    }
+
+    header h1 {
+      color: var(--flame);
+      margin: 0;
+      font-size: 2.3em;
+    }
+
+    header p {
+      opacity: 0.8;
+      margin-top: 8px;
+    }
+
+    .container {
+      padding: 25px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      backdrop-filter: blur(12px);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 30px rgba(255,106,0,0.25);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: var(--flame);
+      font-size: 1.4em;
+    }
+
+    .price {
+      margin: 6px 0;
+      font-size: 1.1em;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      opacity: 0.6;
+      font-size: 0.9em;
+    }
+
+    /* WhatsApp Button */
+    .whatsapp {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      background: #25d366;
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      z-index: 1000;
+    }
+
+    .whatsapp:hover {
+      opacity: 0.9;
+    }
+
+    /* Arabic toggle button at bottom */
+    .lang-btn-bottom {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1 id="title">Mido Store</h1>
+    <p id="subtitle">Fast • Secure • Affordable Services</p>
+  </header>
+
+  <div class="container">
+
+    <div class="card">
+      <h3 id="p1">UC PUBG</h3>
+      <div class="price">60 UC — $1</div>
+      <div class="price">325 UC — $5</div>
+      <div class="price">660 UC — $10</div>
+    </div>
+
+    <div class="card">
+      <h3 id="p2">Netflix</h3>
+      <div class="price">$1.5 / Month</div>
+    </div>
+
+    <div class="card">
+      <h3 id="p3">Followers</h3>
+      <div class="price">1000 — $4</div>
+      <div class="price">For more info, ask on WhatsApp</div>
+    </div>
+
+  </div>
+
+  <footer>
+    © 2026 Mido Store
+  </footer>
+
+  <!-- WhatsApp Order Button -->
+  <a class="whatsapp" 
+     href="https://wa.me/96171176548?text=Hello%20Mido%20Store,%20I%20want%20to%20order"
+     target="_blank">
+     WhatsApp Order
+  </a>
+
+  <!-- Arabic toggle button bottom -->
+  <button class="lang-btn-bottom" onclick="toggleLang()">العربية</button>
+
+  <script>
+    let lang = "en";
+
+    function toggleLang() {
+      if (lang === "en") {
+        document.documentElement.lang = "ar";
+        document.body.style.direction = "rtl";
+
+        title.innerText = "متجر ميدو";
+        subtitle.innerText = "خدمات سريعة • آمنة • بأسعار مناسبة";
+        p1.innerText = "شدات ببجي";
+        p2.innerText = "نتفليكس";
+        p3.innerText = "متابعين";
+        document.querySelector(".whatsapp").innerText = "طلب عبر واتساب";
+        document.querySelector(".lang-btn-bottom").innerText = "English";
+
+        lang = "ar";
+      } else {
+        document.documentElement.lang = "en";
+        document.body.style.direction = "ltr";
+
+        title.innerText = "Mido Store";
+        subtitle.innerText = "Fast • Secure • Affordable Services";
+        p1.innerText = "UC PUBG";
+        p2.innerText = "Netflix";
+        p3.innerText = "Followers";
+        document.querySelector(".whatsapp").innerText = "WhatsApp Order";
+        document.querySelector(".lang-btn-bottom").innerText = "العربية";
+
+        lang = "en";
+      }
+    }
+  </script>
+
+</body>
+</html>
